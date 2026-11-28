@@ -90,7 +90,8 @@
 
     /* Resultaten en omzetverdeling */
     .result { background: #142f2a; border-color: #142f2a; color: #fff; }
-    .result h2 { color: #d4e5dd; scroll-margin-top: 20px; }
+    .result h2 { color: #d4e5dd; }
+    .result h2 { scroll-margin-top: 20px; }
     .result h2:focus { outline: 2px solid var(--net); outline-offset: 4px; }
     dl { margin: 0; }
     dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -215,9 +216,22 @@
       .page { width: calc(100% - 24px); }
       .fields { grid-template-columns: 1fr; }
     }
+
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .page { display: flex; flex-wrap: wrap; gap: 4px; padding-block: 6px; }
+    .topbar a { padding: 10px 14px; color: var(--green); font-weight: 650; text-decoration: none; border-radius: 9px; }
+    .topbar a:hover, .topbar a[aria-current="page"] { background: #eaf0ed; }
+    .topbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
   </style>
 </head>
 <body>
+  <nav class="topbar" aria-label="Hoofdnavigatie">
+    <div class="page">
+      <a href="index.html" aria-current="page">Calculator</a>
+      <a href="zzp-belasting-2027.html">ZZP Belasting 2027</a>
+    </div>
+  </nav>
+
   <main class="page">
     <header>
       <p class="scope">Nederland · Belastingjaar 2026</p>
