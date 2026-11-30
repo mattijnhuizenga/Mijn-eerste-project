@@ -26,7 +26,7 @@
           "name": "Hoeveel procent moet ik opzijzetten voor belasting als zzp’er?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Er is geen vast percentage. Deel de geschatte inkomstenbelasting uit de calculator door je winst vóór aftrek en vermenigvuldig met 100. Bij € 12.000 geschatte belasting op € 40.000 winst is dat 30%. Houd bij je reservering ook rekening met de Zvw-bijdrage, eventuele heffingskortingen en ander inkomen in box 1. Reserveer af te dragen btw apart."
+            "text": "Er is geen vast percentage. Deel de som van de geschatte inkomstenbelasting na kortingen en de eigen Zvw-bijdrage door je winst vóór aftrek en vermenigvuldig met 100. Bij € 12.000 geschatte belasting op € 40.000 winst is dat 30%. Ander inkomen kan de uitkomst wijzigen. Reserveer af te dragen btw apart."
           }
         },
         {
@@ -222,6 +222,11 @@
     .topbar a { padding: 10px 14px; color: var(--green); font-weight: 650; text-decoration: none; border-radius: 9px; }
     .topbar a:hover, .topbar a[aria-current="page"] { background: #eaf0ed; }
     .topbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .tax-choice { margin-block: 12px; }
+    .tax-choice[hidden] { display: none; }
+    .tax-choice select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #aebfb7; border-radius: 9px; font: inherit; background: #fbfcfb; color: var(--ink); }
+    .fiscal-sources, .method { color: var(--muted); font-size: .9375rem; }
+    .fiscal-sources a { color: var(--green); }
   </style>
 </head>
 <body>
@@ -272,6 +277,25 @@
               <input id="starter" type="checkbox" role="switch">
             </label>
           </div>
+          <label class="field tax-choice">Meewerkaftrek fiscale partner
+            <select id="partner">
+              <option value="0">Geen recht op aftrek</option>
+              <option value="525">525 tot 875 uur</option>
+              <option value="875">875 tot 1.225 uur</option>
+              <option value="1225">1.225 tot 1.750 uur</option>
+              <option value="1750">1.750 uur of meer</option>
+            </select>
+          </label>
+          <p class="method">Kies alleen meegewerkte uren bij een partnervergoeding onder € 5.000 per jaar.</p>
+          <label class="field tax-choice">Btw op je factuur
+            <select id="vat">
+              <option value="standard">21% (algemeen)</option>
+              <option value="reduced">9% (verlaagd)</option>
+              <option value="zero">0% (nultarief)</option>
+              <option value="exempt">Vrijgesteld</option>
+            </select>
+          </label>
+          <p class="method">Vul kosten in na aftrek van terugvorderbare btw. Bij vrijgestelde omzet tellen de kosten inclusief niet-aftrekbare btw mee.</p>
           <p class="error" id="error" role="status" hidden>Vul geldige bedragen en aantallen in. Gebruik maximaal 168 uur per week en 52 werkweken per jaar.</p>
         </form>
       </section>
@@ -286,7 +310,13 @@
           <div><dt>Jaaromzet</dt><dd id="revenue">—</dd></div>
           <div><dt>Fiscale winst vóór aftrek</dt><dd id="profit">—</dd></div>
           <div><dt>Belastbaar inkomen box 1</dt><dd id="taxable">—</dd></div>
-          <div><dt>Totale inkomstenbelasting</dt><dd id="tax">—</dd></div>
+          <div><dt>Algemene heffingskorting (recht)</dt><dd id="general-credit">—</dd></div>
+          <div><dt>Arbeidskorting (recht)</dt><dd id="labour-credit">—</dd></div>
+          <div><dt>Verrekende kortingen</dt><dd id="used-credits">—</dd></div>
+          <div><dt>Eigen Zvw-bijdrage</dt><dd id="zvw">—</dd></div>
+          <div><dt>Uurtarief op de factuur</dt><dd id="inclusive">—</dd></div>
+          <div><dt>IB/premie na heffingskortingen</dt><dd id="tax">—</dd></div>
+          <div><dt>Totaal IB/premie en Zvw</dt><dd id="total-levies">—</dd></div>
           <div><dt>Netto per jaar</dt><dd id="net-year">—</dd></div>
         </dl>
         <figure class="distribution" id="distribution">
@@ -299,13 +329,27 @@
           <ul class="key">
             <li><span class="net"></span> Netto inkomen</li>
             <li><span class="cost"></span> Zakelijke kosten</li>
-            <li><span class="tax"></span> Belasting</li>
+            <li><span class="tax"></span> IB en Zvw</li>
           </ul>
           <p class="note" id="distribution-note" hidden></p>
         </figure>
       </section>
     </div>
-    <p class="disclaimer">Indicatieve berekening voor zzp’ers onder de AOW-leeftijd. De algemene heffingskorting, arbeidskorting en Zvw-bijdrage zijn buiten beschouwing gelaten.</p>
+    <p class="disclaimer">Indicatieve berekening voor zzp’ers onder de AOW-leeftijd. Je netto inkomen is je winst na inkomstenbelasting, premie volksverzekeringen en eigen Zvw-bijdrage.</p>
+    <details class="fiscal-sources">
+      <summary>Bronnen en uitgangspunten · gecontroleerd op 30 november 2026</summary>
+      <p>Raming voor een Nederlandse IB-ondernemer onder de AOW-leeftijd, met uitsluitend gewone ondernemingswinst. De algemene heffingskorting volgt het verzamelinkomen, de arbeidskorting de winst vóór aftrek. Alleen de beschikbare IB/premie kan met kortingen worden verrekend. De eigen Zvw-bijdrage wordt afzonderlijk berekend. Ander inkomen, box 2 en 3, oude verliezen en persoonlijke aftrekposten vallen buiten deze raming.</p>
+      <p>Het urencriterium omvat alle aantoonbare ondernemersuren. Bij ten minste 1.225 uur geldt doorgaans ook dat meer tijd aan de onderneming is besteed dan aan ander werk. Die tweede eis vervalt als je in één van de vijf voorgaande jaren geen ondernemer was. Met de schakelaar bevestig je zelf of je voldoet.</p>
+      <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen">Heffingskortingen 2026</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1">Box 1 en schijven 2026</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw">Eigen Zvw-bijdrage</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium">Urencriterium</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026">Zelfstandigenaftrek en startersaftrek</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/meewerkaftrek">Meewerkaftrek</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026">MKB-winstvrijstelling</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen">Tariefbeperking</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/">Btw-tarieven en vrijstelling</a></p>
+    </details>
     <noscript><p>Zet JavaScript aan om je netto inkomen te berekenen en de branchekeuzehulp te gebruiken.</p></noscript>
 
     <section class="card industry" id="industry-tool" aria-labelledby="industry-heading" hidden>
@@ -423,7 +467,7 @@
 
       <details>
         <summary>Hoeveel procent moet ik opzijzetten voor belasting als zzp’er?</summary>
-        <p>Er is geen vast percentage. Deel de geschatte inkomstenbelasting uit de calculator door je winst vóór aftrek en vermenigvuldig met 100. Bij € 12.000 geschatte belasting op € 40.000 winst is dat 30%. Houd bij je reservering ook rekening met de Zvw-bijdrage, eventuele heffingskortingen en ander inkomen in box 1. Reserveer af te dragen btw apart.</p>
+        <p>Er is geen vast percentage. Deel de som van de geschatte inkomstenbelasting na kortingen en de eigen Zvw-bijdrage door je winst vóór aftrek en vermenigvuldig met 100. Bij € 12.000 geschatte belasting op € 40.000 winst is dat 30%. Ander inkomen kan de uitkomst wijzigen. Reserveer af te dragen btw apart.</p>
       </details>
 
       <details>
@@ -450,53 +494,10 @@
     </div>
   </footer>
 
+  <script src="tax-parameters.js"></script>
+  <script src="tax-engine.js"></script>
   <script>
     "use strict";
-
-    const taxRules = {
-      firstLimit: 38883,
-      secondLimit: 78426,
-      firstRate: 0.3575,
-      secondRate: 0.3756,
-      topRate: 0.495,
-      selfEmployedDeduction: 1200,
-      starterDeduction: 2123,
-      profitExemptionRate: 0.127,
-    };
-
-    function calculateIncome(rate, hours, weeks, costs, eligible, starter) {
-      const revenue = rate * hours * weeks;
-      const profit = revenue - costs;
-      let deduction = 0;
-
-      if (eligible) {
-        deduction = starter
-          ? taxRules.selfEmployedDeduction + taxRules.starterDeduction
-          : Math.min(taxRules.selfEmployedDeduction, Math.max(0, profit));
-      }
-
-      const afterDeduction = profit - deduction;
-      const exemption = afterDeduction * taxRules.profitExemptionRate;
-      const taxable = afterDeduction - exemption;
-
-      const firstBand = Math.min(Math.max(0, taxable), taxRules.firstLimit);
-      const secondBand = Math.max(0, Math.min(taxable, taxRules.secondLimit) - taxRules.firstLimit);
-      const topBand = Math.max(0, taxable - taxRules.secondLimit);
-
-      // Ook aftrek die de winst deels uit schijf 3 haalt valt onder de tariefbeperking.
-      const deductionInTopBand = Math.min(
-        Math.max(0, deduction + exemption),
-        Math.max(0, profit - taxRules.secondLimit)
-      );
-      const correction = deductionInTopBand * (taxRules.topRate - taxRules.secondRate);
-      const tax = firstBand * taxRules.firstRate
-        + secondBand * taxRules.secondRate
-        + topBand * taxRules.topRate
-        + correction;
-      const netYear = profit - tax;
-
-      return { revenue, profit, taxable, tax, netYear, netMonth: netYear / 12 };
-    }
 
     const byId = (id) => document.getElementById(id);
     const form = byId("calculator");
@@ -518,13 +519,16 @@
       profit: byId("profit"),
       taxable: byId("taxable"),
       tax: byId("tax"),
+      totalLevies: byId("total-levies"),
+      generalCredit: byId("general-credit"), labourCredit: byId("labour-credit"),
+      usedCredits: byId("used-credits"), zvw: byId("zvw"), inclusive: byId("inclusive"),
       netYear: byId("net-year"),
       netMonth: byId("net-month"),
     };
 
-    function updateDistribution({ revenue, netYear, tax }, costs) {
+    function updateDistribution({ revenue, netYear, totalLevies }, costs) {
       const shares = revenue > 0
-        ? [Math.max(0, netYear) / revenue, Math.min(costs, revenue) / revenue, tax / revenue]
+        ? [Math.max(0, netYear) / revenue, Math.min(costs, revenue) / revenue, totalLevies / revenue]
         : [0, 0, 0];
 
       const segments = ["net-share", "cost-share", "tax-share"];
@@ -534,7 +538,7 @@
 
       const [netShare, costShare, taxShare] = shares.map((share) => percentage.format(share));
       byId("bar").setAttribute("aria-label", revenue > 0
-        ? `Netto inkomen ${netShare}, zakelijke kosten ${costShare}, belasting ${taxShare}`
+        ? `Netto inkomen ${netShare}, zakelijke kosten ${costShare}, IB en Zvw ${taxShare}`
         : "Geen omzet te verdelen");
 
       const note = byId("distribution-note");
@@ -548,9 +552,14 @@
       starter.disabled = !eligible.checked;
 
       const [rate, hours, weeks, costs] = numberInputs.map((input) => input.valueAsNumber);
-      const results = calculateIncome(rate, hours, weeks, costs, eligible.checked, starter.checked);
-      const valid = numberInputs.every((input) => input.validity.valid)
-        && Object.values(results).every(Number.isFinite);
+      byId("partner").disabled = !eligible.checked;
+      const valid = numberInputs.every((input) => input.validity.valid) && Number.isFinite(rate * (hours * weeks)) && Number.isFinite(rate * 2);
+      let results;
+      if (valid) {
+        results = TaxEngine.fromRate(rate, hours * weeks, costs, { eligible: eligible.checked,
+          starter: starter.checked, partnerHours: Number(byId("partner").value) });
+        results.inclusive = TaxEngine.vat(rate, byId("vat").value).inclusive;
+      }
 
       error.hidden = valid;
       distribution.hidden = !valid;
