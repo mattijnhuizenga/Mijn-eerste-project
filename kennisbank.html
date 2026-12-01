@@ -1,0 +1,219 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennisbank voor zzp’ers | UurtariefRekenen.nl</title><meta name="description" content="Uitleg en calculators voor je uurtarief, belastingreserve en eerste jaar als zelfstandige.">
+<link rel="canonical" href="https://uurtariefrekenen.nl/kennisbank.html"><style>
+    :root {
+      color-scheme: light;
+      --ink: #142b28;
+      --muted: #4f625e;
+      --line: #dce5e0;
+      --green: #17624e;
+      --net: #86e0b5;
+      --cost: #f3c781;
+      --tax: #91b3da;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6f5; color: var(--ink); line-height: 1.5; }
+    .page { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    main.page { padding-top: clamp(28px, 6vw, 66px); }
+    header { margin-bottom: 28px; }
+    .scope { color: var(--green); font-size: .875rem; font-weight: 750; margin: 0 0 8px; }
+    h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3.35rem); line-height: 1.07; letter-spacing: -.045em; }
+    header > p:last-child { margin: 12px 0 0; color: var(--muted); }
+    h2 { margin: 0 0 16px; font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; }
+
+    /* Calculator */
+    .calculator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+    .card { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: clamp(18px, 3.2vw, 30px); box-shadow: 0 8px 24px #142b2808; }
+    .calculator h2 { font-size: 1.25rem; margin-bottom: 20px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .field { display: flex; flex-direction: column; justify-content: end; gap: 6px; font-size: .875rem; font-weight: 650; }
+    .field small { font-size: inherit; font-weight: 400; color: var(--muted); }
+    .input { display: flex; align-items: center; gap: 7px; border: 1px solid #aebfb7; border-radius: 9px; padding: 0 10px; min-height: 46px; color: var(--muted); background: #fbfcfb; }
+    .input:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+    .input:has(input:invalid) { border-color: #a72e25; }
+    input[type="number"] { width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; font: inherit; font-size: 1rem; color: var(--ink); background: transparent; }
+    .switches { margin-top: 20px; border-top: 1px solid var(--line); }
+    .toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9375rem; font-weight: 650; cursor: pointer; }
+    .toggle small { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+    .toggle:has(input:disabled) { color: var(--muted); cursor: default; }
+    .toggle input { appearance: none; display: grid; align-items: center; flex: 0 0 44px; height: 26px; margin: 0; padding: 3px; border-radius: 20px; background: #677a72; cursor: inherit; }
+    .toggle input::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: white; }
+    .toggle input:checked { background: var(--green); }
+    .toggle input:checked::before { justify-self: end; }
+    .toggle input:disabled { opacity: .55; }
+    :is(a, button, select, summary, .toggle input):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .error { margin: 12px 0 0; color: #a72e25; font-size: .875rem; }
+
+    /* Resultaten en omzetverdeling */
+    .result { background: #142f2a; border-color: #142f2a; color: #fff; }
+    .result h2 { color: #d4e5dd; }
+    .result h2 { scroll-margin-top: 20px; }
+    .result h2:focus { outline: 2px solid var(--net); outline-offset: 4px; }
+    dl { margin: 0; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .monthly dt { font-size: .9375rem; color: #d4e5dd; }
+    .monthly dd { color: var(--net); font-weight: 760; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.05em; line-height: 1.12; margin: 4px 0 20px; }
+    .totals > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid #49625a; font-size: .9375rem; }
+    .totals dt { color: #dfebe6; }
+    .totals dd { text-align: right; font-weight: 650; }
+    .distribution { margin: 18px 0 0; }
+    .distribution figcaption { margin-bottom: 8px; font-weight: 650; font-size: .875rem; }
+    .bar { display: flex; overflow: hidden; height: 13px; border-radius: 10px; background: #49625a; }
+    .bar span { flex: 0 0 0%; }
+    .key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 15px; margin: 9px 0 0; font-size: .875rem; color: #dfebe6; }
+    .key li { display: flex; align-items: center; gap: 6px; }
+    .key span { width: 9px; height: 9px; border-radius: 2px; }
+    .net { background: var(--net); }
+    .cost { background: var(--cost); }
+    .tax { background: var(--tax); }
+    .note { margin: 8px 0 0; color: #ffd79b; font-size: .875rem; }
+    .disclaimer { margin: 12px 0 0; color: var(--muted); font-size: .875rem; }
+
+    /* Branchekeuze en partners */
+    .industry, .partners, .guide, .faq, .site-footer { margin-top: clamp(28px, 5vw, 52px); }
+    .intro { margin: 0 0 16px; color: var(--muted); max-width: 72ch; }
+    .industry-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: 20px; }
+    .industry-controls { display: grid; gap: 14px; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 16px;
+      top: calc(50% - 5px);
+      width: 8px;
+      height: 8px;
+      border: solid var(--green);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .industry select {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 36px 9px 12px;
+      border: 1px solid #aebfb7;
+      border-radius: 9px;
+      background: #fbfcfb;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+    }
+    .industry-result { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #f8faf9; }
+    .industry-average { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 0 12px; }
+    .industry-average strong { color: var(--green); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .industry-ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .industry-ranges > div { border-top: 1px solid var(--line); padding-top: 8px; }
+    .industry-ranges dt { color: var(--muted); font-size: .875rem; }
+    .industry-ranges dd { font-size: .9375rem; font-weight: 650; }
+    .disclosure { margin: 0 0 16px; color: var(--muted); font-size: .875rem; }
+    .partner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .partner { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #f8faf9; }
+    .partner h3, .partner ul { margin: 0; }
+    .partner h3 { overflow-wrap: anywhere; }
+    .partner ul { padding-inline-start: 1.2em; color: var(--muted); font-size: .9375rem; }
+    .partner li + li { margin-top: 4px; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action:hover { background: #124c3e; }
+    .partner .action { margin-top: auto; }
+
+    /* Uitleg, FAQ en footer */
+    .guide p, .guide ul, .faq details p { max-width: 72ch; color: var(--muted); }
+    .guide p { margin: 0 0 14px; }
+    .guide h3 { margin-top: 24px; }
+    .guide ul { margin: 0; padding-inline-start: 1.25em; }
+    .guide li + li { margin-top: 6px; }
+    .guide section + section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 14px 4px; font-weight: 650; }
+    .faq details p { margin: 0; padding: 0 4px 14px; }
+    .site-footer { border-top: 1px solid var(--line); background: #eaf0ed; }
+    .footer-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 24px;
+      padding: 28px 0 32px;
+    }
+    .site-footer h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .site-footer p { margin: 0 0 10px; color: var(--muted); font-size: .9375rem; }
+    .site-footer a { color: var(--green); font-weight: 650; overflow-wrap: anywhere; }
+    .site-footer details { border-block: 1px solid #c5d4cc; }
+    .site-footer details p { margin-inline: 4px; }
+
+    @media (max-width: 740px) {
+      .calculator, .partner-grid, .industry-layout, .footer-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .industry-ranges { grid-template-columns: 1fr; }
+      .industry-ranges > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    }
+
+    @media (max-width: 360px) {
+      .page { width: calc(100% - 24px); }
+      .fields { grid-template-columns: 1fr; }
+    }
+
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .page { display: flex; flex-wrap: wrap; gap: 4px; padding-block: 6px; }
+    .topbar a { padding: 10px 14px; color: var(--green); font-weight: 650; text-decoration: none; border-radius: 9px; }
+    .topbar a:hover, .topbar a[aria-current="page"] { background: #eaf0ed; }
+    .topbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .tax-choice { margin-block: 12px; }
+    .tax-choice[hidden] { display: none; }
+    .tax-choice select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #aebfb7; border-radius: 9px; font: inherit; background: #fbfcfb; color: var(--ink); }
+    .fiscal-sources, .method { color: var(--muted); font-size: .9375rem; }
+    .fiscal-sources a { color: var(--green); }
+  
+ main.page > .card { margin-top: 20px; }
+</style></head><body><nav class="topbar" aria-label="Hoofdnavigatie"><div class="page">
+<a href="index.html">Netto Berekenen</a>
+<a href="uurtarief-bepalen.html">Uurtarief Bepalen</a>
+<a href="zzp-belasting-2027.html">Belasting 2027</a>
+<a href="planners.html">Planners</a>
+<a href="kennisbank.html" aria-current="page">Kennisbank</a>
+</div></nav>
+<main class="page"><header><p class="scope">Kennisbank · Geldzaken voor zelfstandigen</p><h1>Kennisbank voor zzp’ers</h1><p>Uitleg en calculators voor je uurtarief, belastingreserve en eerste jaar als zelfstandige.</p></header>
+
+<section class="card guide"><h2>Reken met je eigen cijfers</h2><p><a href="urencriterium-zzp.html">Urencriterium voor zzp’ers</a> · Welke uren meetellen en hoe de voorwaarden werken naast loondienst.</p><ul><li><a href="loondienst-en-zzp.html">Loondienst en zzp combineren in 2027</a> · Neem fiscaal loon, loonheffing en loon Zvw mee.</li><li><a href="uurtarief-bepalen.html">Uurtarief berekenen</a> · Vertaal je netto maanddoel naar een tarief.</li><li><a href="btw-berekenen.html">Btw inclusief en exclusief berekenen</a> · Reken met 21%, 9% of 0%.</li><li><a href="zzp-belasting-2027.html">Ondernemersaftrek 2026 en 2027 vergelijken</a>.</li></ul></section>
+<section class="card guide"><h2>Van omzet naar besteedbaar inkomen</h2><p>Omzet exclusief btw min zakelijke kosten is je winst vóór aftrek. Voor het bedrag dat je kunt besteden tellen ook inkomstenbelasting, de eigen Zvw-bijdrage en je persoonlijke reserves mee.</p><p>Bij €75 per uur, 32 declarabele uren per week, 46 weken en €3.000 jaarlasten geeft de calculator ongeveer €5.635,95 netto per maand in 2026. Aannames: gewoon Nederlands IB-ondernemerschap, recht op zelfstandigenaftrek, geen startersaftrek of ander inkomen, onder de AOW-leeftijd.</p><p>De oudere raming gaf €5.818,45 vóór arbeidskorting en Zvw. In dit voorbeeld is het verschil €182,50 per maand.</p><p><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen">Heffingskortingen bij de Belastingdienst</a></p></section>
+<section class="card guide"><h2>Je belastingreserve plannen</h2><p>Neem je jaarwinst als vertrekpunt. Zet btw uit facturen apart van je reservering voor IB en Zvw. Zie je dat je inkomen verandert? Herbereken je jaarraming en vergelijk die met je betaalde voorlopige aanslagen.</p><p><a href="planners.html">Bekijk de ZZP Planner 2027</a></p></section>
+
+</main><footer class="site-footer">
+    <div class="page footer-layout">
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading">Over UurtariefRekenen.nl</h2>
+        <p>Met deze gratis tool kunnen Nederlandse zzp’ers inschatten wat ze bij een bepaald uurtarief overhouden. Gebruik de uitkomst om tarieven te vergelijken en je belastingreservering te plannen.</p>
+        <p>Vragen over de tool? Mail naar <a href="mailto:mattijnhuizenga@gmail.com">mattijnhuizenga@gmail.com</a>.</p>
+      </section>
+
+      <details>
+        <summary>Privacyverklaring &amp; Cookie-uitleg</summary>
+        <p>De calculator verwerkt je invoer lokaal in je browser. Ingevoerde bedragen en keuzes worden niet naar een server verzonden of daar opgeslagen. De calculator zelf plaatst geen cookies.</p>
+        <p>Als je op een uitgaande partnerlink klikt, kan de partner of het affiliatenetwerk een trackingcookie plaatsen om een aanvraag of aankoop aan deze website toe te schrijven. Voor cookies en gegevensverwerking op de bestemming geldt de privacy- en cookieverklaring van de betreffende partij.</p>
+        <p>Als je ons mailt, gebruiken we je e-mailadres en bericht om je vraag te beantwoorden.</p>
+      </details>
+    </div>
+  </footer></body></html>

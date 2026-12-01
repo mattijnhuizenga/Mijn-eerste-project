@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f5">
   <title>Welk ZZP Uurtarief Moet Ik Vragen? (2026 &amp; 2027) | UurtariefRekenen.nl</title>
-  <meta name="description" content="Bereken welk zzp-uurtarief je in 2026 of 2027 nodig hebt voor jouw netto maandinkomen. Inclusief zakelijke kosten, declarabele uren en tarief met 21% btw.">
+  <link rel="canonical" href="https://uurtariefrekenen.nl/uurtarief-bepalen.html">
+  <meta name="description" content="Bereken welk zzp-uurtarief je in 2026 of 2027 nodig hebt voor jouw netto maandinkomen. Inclusief zakelijke kosten, declarabele uren en btw naar keuze.">
 
   <style>
     :root {
@@ -130,23 +131,28 @@
       .page { width: calc(100% - 24px); }
       .fields { grid-template-columns: 1fr; }
     }
+    .tax-choice { margin-block: 12px; }
+    .tax-choice[hidden] { display: none; }
+    .tax-choice select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #aebfb7; border-radius: 9px; font: inherit; background: #fbfcfb; color: var(--ink); }
+    .fiscal-sources, .method { color: var(--muted); font-size: .9375rem; }
+    .fiscal-sources a { color: var(--green); }
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Hoofdnavigatie">
-    <div class="page">
-      <a href="index.html">Netto Berekenen</a>
-      <a href="uurtarief-bepalen.html" aria-current="page">Uurtarief Bepalen</a>
-      <a href="zzp-belasting-2027.html">Belasting 2027</a>
-    </div>
-  </nav>
+  <nav class="topbar" aria-label="Hoofdnavigatie"><div class="page">
+<a href="index.html">Netto Berekenen</a>
+<a href="uurtarief-bepalen.html" aria-current="page">Uurtarief Bepalen</a>
+<a href="zzp-belasting-2027.html">Belasting 2027</a>
+<a href="planners.html">Planners</a>
+<a href="kennisbank.html">Kennisbank</a>
+</div></nav>
 
   <main class="page">
     <header>
       <p class="scope">Nederland · Belastingjaar 2026 en 2027</p>
       <h1>Welk ZZP uurtarief moet ik vragen?</h1>
       <p>Vul in wat je netto wilt overhouden en hoeveel uren je kunt factureren.</p>
-    </header>
+    <p class="scope" id="voorlopige-cijfers-2027"><strong>Voorlopige fiscale berekening voor 2027.</strong> De schijven en heffingskortingen komen uit de voorlopige aanslag. Definitieve bedragen kunnen afwijken.</p></header>
 
     <div class="calculator">
       <section class="card" aria-labelledby="inputs-heading">
@@ -175,10 +181,36 @@
             <label><input type="radio" name="year" value="2027"> 2027</label>
           </fieldset>
 
+          <label class="field tax-choice" id="scenario-field">Ondernemersaftrek 2027
+            <select id="scenario">
+              <option value="proposal">Met voorgestelde verlaging starters- en meewerkaftrek</option>
+              <option value="baseline">Zonder voorgestelde verlagingen</option>
+            </select>
+          </label>
+          <label class="toggle">Voldoet aan urencriterium <input id="eligible" type="checkbox" role="switch" checked></label>
           <label class="toggle">Starter met recht op startersaftrek
             <input id="starter" type="checkbox" role="switch">
           </label>
 
+          <label class="field tax-choice">Meewerkaftrek fiscale partner
+            <select id="partner">
+              <option value="0">Geen recht op aftrek</option>
+              <option value="525">525 tot 875 uur</option>
+              <option value="875">875 tot 1.225 uur</option>
+              <option value="1225">1.225 tot 1.750 uur</option>
+              <option value="1750">1.750 uur of meer</option>
+            </select>
+          </label>
+          <p class="method">Kies alleen meegewerkte uren bij een partnervergoeding onder € 5.000 per jaar.</p>
+          <label class="field tax-choice">Btw op je factuur
+            <select id="vat">
+              <option value="standard">21% (algemeen)</option>
+              <option value="reduced">9% (verlaagd)</option>
+              <option value="zero">0% (nultarief)</option>
+              <option value="exempt">Vrijgesteld</option>
+            </select>
+          </label>
+          <p class="method">Vul kosten in na aftrek van terugvorderbare btw. Bij vrijgestelde omzet tellen de kosten inclusief niet-aftrekbare btw mee.</p>
           <p class="error" id="error" role="status" hidden></p>
         </form>
       </section>
@@ -191,7 +223,7 @@
             <dd id="rate">—</dd>
           </dl>
           <dl class="totals">
-            <div><dt>Uurtarief incl. 21% btw</dt><dd id="with-vat">—</dd></div>
+            <div><dt>Uurtarief op de factuur</dt><dd id="with-vat">—</dd></div>
             <div><dt>Benodigde jaaromzet (excl. btw)</dt><dd id="revenue">—</dd></div>
             <div><dt>Benodigde fiscale winst vóór ondernemersaftrek</dt><dd id="profit">—</dd></div>
           </dl>
@@ -200,10 +232,29 @@
       </section>
     </div>
 
+    <details class="fiscal-sources">
+      <summary>Bronnen en uitgangspunten · gecontroleerd op 30 november 2026</summary>
+      <p>Raming voor een Nederlandse IB-ondernemer onder de AOW-leeftijd, met uitsluitend gewone ondernemingswinst. De algemene heffingskorting volgt het verzamelinkomen, de arbeidskorting de winst vóór aftrek. Alleen de beschikbare IB/premie kan met kortingen worden verrekend. De eigen Zvw-bijdrage wordt afzonderlijk berekend. Ander inkomen, box 2 en 3, oude verliezen en persoonlijke aftrekposten vallen buiten deze raming.</p>
+      <p>Het urencriterium omvat alle aantoonbare ondernemersuren. Bij ten minste 1.225 uur geldt doorgaans ook dat meer tijd aan de onderneming is besteed dan aan ander werk. Die tweede eis vervalt als je in één van de vijf voorgaande jaren geen ondernemer was. Met de schakelaar bevestig je zelf of je voldoet.</p>
+      <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen">Heffingskortingen 2026</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1">Box 1 en schijven 2026</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw">Eigen Zvw-bijdrage</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium">Urencriterium</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026">Zelfstandigenaftrek en startersaftrek</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/meewerkaftrek">Meewerkaftrek</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026">MKB-winstvrijstelling</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen">Tariefbeperking</a> ·
+        <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/">Btw-tarieven en vrijstelling</a></p>
+      <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">Voorlopige aanslag 2027</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2022-532.html">Vastgestelde zelfstandigenaftrek</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-39593.html">Vastgestelde Zvw 2027</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/kst-1280688.pdf">Wetsvoorstel startersaftrek</a> ·
+        <a href="https://apiback.eerstekamer.nl/9370000/1/j9vvkfvj6b325az/vn2qny2502uo">Wetsvoorstel meewerkaftrek</a></p>
+    </details>
     <noscript><p>Zet JavaScript aan om je uurtarief te berekenen.</p></noscript>
 
-    <p class="method">De berekening gaat uit van een ondernemer onder de AOW-leeftijd die voldoet aan het urencriterium. Je declarabele uren kunnen lager zijn dan je totale ondernemersuren. De zelfstandigenaftrek bedraagt € 1.200 in 2026 en € 900 in 2027. We rekenen met 12,7% MKB-winstvrijstelling en laten heffingskortingen, ander inkomen en de Zvw-bijdrage buiten beschouwing.</p>
-    <p class="method">De raming voor 2027 combineert de schijven voor de voorlopige aanslag met de voorgestelde startersaftrek van € 10. Voor 2026 is de startersaftrek € 2.123. De jaaromzet en winst horen bij het getoonde tarief, naar boven afgerond op hele centen. <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">Tarieven voorlopige aanslag 2027</a>.</p>
+    <p class="method">De berekening gaat uit van een ondernemer onder de AOW-leeftijd. Je declarabele uren kunnen lager zijn dan je totale ondernemersuren. De zelfstandigenaftrek bedraagt € 1.200 in 2026 en € 900 in 2027. We rekenen met 12,7% MKB-winstvrijstelling en verwerken de algemene heffingskorting, arbeidskorting en eigen Zvw-bijdrage.</p>
+    <p class="method">In 2027 zijn de box 1-schijven en kortingen voorlopige aanslaggegevens. De zelfstandigenaftrek en Zvw zijn vastgesteld. Je kiest of je ook de voorgestelde startersaftrek van € 10 en de lagere meewerkaftrek wilt doorrekenen. Voor 2026 is de startersaftrek € 2.123. De jaaromzet en winst horen bij het getoonde tarief, naar boven afgerond op hele centen. <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">Tarieven voorlopige aanslag 2027</a>.</p>
 
     <section class="card guide" aria-labelledby="guide-heading">
       <h2 id="guide-heading">Van netto maanddoel naar een haalbaar zzp-uurtarief</h2>
@@ -211,20 +262,22 @@
       <p>Wil je een privébuffer opbouwen voor een rustige periode? Tel het bedrag dat je maandelijks wilt sparen bij je netto maanddoel op. Wil je bijvoorbeeld € 3.250 besteden en € 250 sparen, vul dan € 3.500 in.</p>
     </section>
 
+    <section class="card guide"><h2>Welk uurtarief haal je in de praktijk?</h2><p>Zet je declarabele uren en werkelijke omzet naast je tariefdoel. <a href="planners.html">Bekijk de ZZP Planner 2027</a>.</p><p><a href="loondienst-en-zzp.html">Werk je ook in loondienst? Gebruik de combinatiecalculator.</a></p></section>
+
     <section class="card partners" aria-labelledby="partners-heading">
       <h2 id="partners-heading">Handig voor jouw ZZP-administratie &amp; belasting</h2>
       <p class="intro">Met een zakelijke rekening en slimme boekhoudsoftware zie je hoeveel je moet reserveren en zet je direct na elke betaling geld opzij voor de btw en inkomstenbelasting.</p>
       <p class="disclosure">Aanbevolen partners (wij ontvangen mogelijk een vergoeding zonder extra kosten voor jou)</p>
 
       <div class="partner-grid">
-        <!-- Vervang deze tijdelijke href-waarden door je eigen affiliatelinks. -->
+        <!-- Activeer pas een partnerknop met een goedgekeurde link. -->
         <article class="partner" id="affiliate-bank">
           <h3>Zakelijke rekening</h3>
           <ul>
             <li>Automatisch geld verdelen over btw- en belastingpotjes</li>
             <li>Snel koppelen met je boekhoudprogramma</li>
           </ul>
-          <a class="action" href="#affiliate-bank" rel="sponsored">Bekijk zakelijke rekeningen</a>
+          <span class="action" aria-disabled="true" style="cursor:default">Binnenkort beschikbaar</span>
         </article>
 
         <article class="partner" id="affiliate-boekhouding">
@@ -234,7 +287,7 @@
             <li>Btw-aangifte automatisch samenstellen en via een koppeling indienen</li>
             <li>Facturen maken en versturen</li>
           </ul>
-          <a class="action" href="#affiliate-boekhouding" rel="sponsored">Vergelijk boekhoudsoftware</a>
+          <span class="action" aria-disabled="true" style="cursor:default">Binnenkort beschikbaar</span>
         </article>
 
         <article class="partner" id="affiliate-aov">
@@ -244,7 +297,7 @@
             <li>Premie kan fiscaal aftrekbaar zijn</li>
             <li>Flexibel opzegbare polissen beschikbaar</li>
           </ul>
-          <a class="action" href="#affiliate-aov" rel="sponsored">Bereken jouw AOV-premie</a>
+          <span class="action" aria-disabled="true" style="cursor:default">Binnenkort beschikbaar</span>
         </article>
       </div>
     </section>
@@ -267,6 +320,8 @@
     </div>
   </footer>
 
+  <script src="tax-parameters.js"></script>
+  <script src="tax-engine.js"></script>
   <script>
     "use strict";
 
@@ -274,69 +329,35 @@
     const money = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
     const form = byId("rate-form");
 
-    const rules = {
-      2026: { lower: 38883, upper: 78426, first: .3575, second: .3756, self: 1200, starter: 2123 },
-      2027: { lower: 39337, upper: 80819, first: .3584, second: .3802, self: 900, starter: 10 }
-    };
-
-    function netProfit(profit, year, starter) {
-      const r = rules[year];
-      const deduction = starter ? r.self + r.starter : Math.min(r.self, Math.max(0, profit));
-      const afterDeduction = profit - deduction;
-      const exemption = afterDeduction * .127;
-      const taxable = Math.max(0, afterDeduction - exemption);
-      const capped = Math.min(Math.max(0, profit - r.upper), Math.max(0, deduction + exemption));
-
-      const tax = Math.min(taxable, r.lower) * r.first
-        + Math.max(0, Math.min(taxable, r.upper) - r.lower) * r.second
-        + Math.max(0, taxable - r.upper) * .495
-        + capped * (.495 - r.second);
-
-      return profit - tax;
-    }
-
-    function minimumRate(goal, costs, annualHours, year, starter) {
-      // Zoek in hele centen per uur. Het hoogste belastingtarief ligt onder 50%.
-      let low = 0;
-      let high = Math.ceil((costs + 2 * goal) / annualHours * 100) + 1;
-      if (!Number.isSafeInteger(high)) return null;
-
-      while (low < high) {
-        const middle = low + Math.floor((high - low) / 2);
-        const profit = middle * annualHours / 100 - costs;
-
-        if (netProfit(profit, year, starter) >= goal) high = middle;
-        else low = middle + 1;
-      }
-
-      return low;
-    }
-
     function update() {
-      const goal = byId("goal").valueAsNumber * 12;
+      const goal = byId("goal").valueAsNumber;
       const annualHours = byId("hours").valueAsNumber * byId("weeks").valueAsNumber;
       const costs = byId("costs").valueAsNumber;
       const year = form.elements.year.value;
-      const valid = form.checkValidity();
-      const cents = valid ? minimumRate(goal, costs, annualHours, year, byId("starter").checked) : null;
-
+      const eligible = byId("eligible").checked;
+      byId("starter").disabled = !eligible;
+      byId("partner").disabled = !eligible;
+      byId("scenario-field").hidden = year !== "2027";
+      let result;
       const error = byId("error");
-      error.hidden = cents !== null;
-      byId("warning").hidden = !(year === "2027" && cents !== null && cents < 3900);
-
-      if (cents === null) {
-        error.textContent = valid
-          ? "Deze invoer is te groot om op centen te berekenen."
-          : "Vul een geldig bedrag, meer dan nul werkweken (maximaal 52) en meer dan nul declarabele uren (maximaal 168) in.";
-        for (const id of ["rate", "with-vat", "revenue", "profit"]) byId(id).textContent = "—";
-        return;
+      if (form.checkValidity()) {
+        try {
+          result = TaxEngine.requiredRate(goal, annualHours, costs, { year, eligible,
+            starter: byId("starter").checked, partnerHours: Number(byId("partner").value),
+            proposal: year === "2027" && byId("scenario").value === "proposal" });
+        } catch (err) {
+          if (!(err instanceof RangeError)) throw err;
+          error.textContent = "Deze invoer is te groot om op centen te berekenen.";
+        }
+      } else {
+        error.textContent = "Vul geldige bedragen, werkweken en declarabele uren in.";
       }
-
-      const revenue = cents * annualHours / 100;
-      byId("rate").textContent = money.format(cents / 100);
-      byId("with-vat").textContent = money.format(Math.round(cents * 121 / 100) / 100);
-      byId("revenue").textContent = money.format(revenue);
-      byId("profit").textContent = money.format(revenue - costs);
+      error.hidden = Boolean(result);
+      byId("warning").hidden = !(result && year === "2027" && result.rate < 39);
+      byId("rate").textContent = result ? money.format(result.rate) : "—";
+      byId("with-vat").textContent = result ? money.format(TaxEngine.vat(result.rate, byId("vat").value).inclusive) : "—";
+      byId("revenue").textContent = result ? money.format(result.revenue) : "—";
+      byId("profit").textContent = result ? money.format(result.profit) : "—";
     }
 
     form.addEventListener("input", update);

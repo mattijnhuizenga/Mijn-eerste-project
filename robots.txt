@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uurtariefrekenen.nl/sitemap.xml
