@@ -78,3 +78,32 @@ De mobiele laboratoriummeting gebruikte Chromium bij 375 pixels, 4× CPU-vertrag
 | Loondienst en zzp | 432 ms | 504 ms |
 
 De live sitemap en het gratis PDF-bestand kwamen byte voor byte overeen met de lokale versies. De drie gecontroleerde domeinvarianten gebruikten HTTP 301.
+
+## 16 december 2026 · Box 3-kennisbank voor beoordeling
+
+De lokale branch `ontwikkeling/box3-kennisbank` is gebaseerd op productiecommit `367288d`, zoals bevestigd door de laatste geslaagde GitHub Pages-build. PR #1 stond open als concept. Deze ronde is lokaal voorbereid.
+
+### Gecontroleerde wetsstatus
+
+De Eerste Kamer heeft wetsvoorstel 36.748 en novelle 37.053 op 15 december 2026 aanvaard. Artikel IX van 36.748 laat het tijdstip van inwerkingtreding vaststellen bij koninklijk besluit. De Rijksoverheid noemt 1 januari 2029 als geplande start. Op de controledatum is in de geraadpleegde officiële dossiers geen afkondiging of inwerkingtredingsbesluit aangetroffen. De artikelen vermelden daarom de parlementaire aanvaarding en de geplande start afzonderlijk. [Eerste Kamer 36.748](https://www.eerstekamer.nl/wetsvoorstel/36748_wet_werkelijk_rendement_box) · [Eerste Kamer 37.053](https://www.eerstekamer.nl/wetsvoorstel/37053_novelle_uitbreiding) · [Aangenomen wetstekst](https://apiback.eerstekamer.nl/9370000/1/j9vvkfvj6b325az/vmvchpru6mt6)
+
+De uitleg behandelt de tegenbewijsregeling voor eerdere jaren, de beginwaarden bij overgang en de door de Rijksoverheid beschreven eerstejaarsregeling voor bepaalde bezittingen. De nieuwspagina van de Rijksoverheid loopt bij de stemstatus achter op de dossiers van de Eerste Kamer. De stemstatus volgt daarom de Eerste Kamer. [Wet tegenbewijsregeling](https://zoek.officielebekendmakingen.nl/stb-2025-195.html) · [Aangenomen novelle](https://apiback.eerstekamer.nl/9370000/1/j9vvkfvj6b325az/vn2qnf86qfyx) · [Rijksoverheid over het nieuwe stelsel](https://www.rijksoverheid.nl/themas/werk/inkomstenbelasting/plannen-werkelijk-rendement-box-3)
+
+### Impact op bestaande onderdelen
+
+- De netto-, uurtarief- en jaarvergelijkingscalculator ramen ondernemingswinst, inkomstenbelasting in box 1 en Zvw voor 2026 of 2027. De combinatiecalculator neemt ook loon of resultaat uit overig werk mee. De btw-calculator rekent factuurbedragen om. De nieuwe box 3-wet verandert de gebruikte invoer en berekeningen niet.
+- De plannerpagina en het gratis PDF-maand- en kwartaalblad gaan over omzet, kosten, uren, btw en belastingreserves voor 2027. De bestanden in de repository bevatten geen berekening van privévermogen of box 3-rendement. De bestaande belastingpagina’s bevatten geen door de box 3-wet achterhaalde uitleg.
+- De gerichte controle bevestigt dat de vijf calculatorpagina’s, de JavaScript-rekenkern, de plannerpagina en downloadbestanden identiek zijn aan de productiecommit.
+
+### Gewijzigde bestanden en testresultaten
+
+| Bestand | Wijziging |
+| --- | --- |
+| `box-3-zzp-2029.html` | Nieuw artikel over invoering, tegenbewijs, overgang en zakelijk tegenover privévermogen. |
+| `zakelijk-of-prive-sparen-zzp.html` | Nieuw artikel over zakelijke buffers, spaarrente en privéonttrekkingen. |
+| `kennisbank.html` | Beide artikelen bereikbaar onder Sparen en vermogen. |
+| `belasting-reserveren-zzp.html` | Contextuele link naar de uitleg over zakelijke buffers en privéspaargeld. |
+| `sitemap.xml` | Twee canonieke artikel-URL’s toegevoegd. |
+| `PROJECT_STATUS.md` | Wetsstatus, impactcontrole en tests vastgelegd. |
+
+De Chromium-controle slaagde voor alle 20 sitemap-URL’s op 320 pixels. Iedere pagina heeft één passende canonical, één H1 en unieke titel en beschrijving. Interne links en ankers zijn geldig. Voor de twee nieuwe artikelen zijn ook 375 en 1.280 pixels en doorklikken vanuit de kennisbank getest. De browser meldde geen JavaScript-paginafouten. `git diff --check` slaagde.
