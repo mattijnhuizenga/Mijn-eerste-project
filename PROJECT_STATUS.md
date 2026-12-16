@@ -107,3 +107,10 @@ De uitleg behandelt de tegenbewijsregeling voor eerdere jaren, de beginwaarden b
 | `PROJECT_STATUS.md` | Wetsstatus, impactcontrole en tests vastgelegd. |
 
 De Chromium-controle slaagde voor alle 20 sitemap-URL’s op 320 pixels. Iedere pagina heeft één passende canonical, één H1 en unieke titel en beschrijving. Interne links en ankers zijn geldig. Voor de twee nieuwe artikelen zijn ook 375 en 1.280 pixels en doorklikken vanuit de kennisbank getest. De browser meldde geen JavaScript-paginafouten. `git diff --check` slaagde.
+
+### Eindcontrole en publicatie
+
+De eindcontrole bevestigde dat 1 januari 2029 de geplande start is en dat artikel IX een koninklijk besluit vereist voor de formele ingangsdatum. Alle tien officiële bronlinks waren bereikbaar. De voorbeelden onderscheiden rente op ondernemingsvermogen in box 1 van privéspaargeld in box 3. De eindcontrole gaf geen aanleiding voor tekstwijzigingen aan de artikelen uit `8ef4e33`. De box 3-uitbreiding is vrijgegeven voor GitHub Pages vanaf `main`.
+
+- <https://uurtariefrekenen.nl/box-3-zzp-2029.html>
+- <https://uurtariefrekenen.nl/zakelijk-of-prive-sparen-zzp.html>
