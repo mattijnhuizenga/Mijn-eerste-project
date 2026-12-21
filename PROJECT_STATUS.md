@@ -142,3 +142,11 @@ Deze ronde is voorbereid op `ontwikkeling/fiscale-actualiteit-2027` vanaf de laa
 - De 20 live sitemap-URL’s uit de productiebasis waren bereikbaar. Chromium controleerde alle 20 pagina’s van de voorbereide versie op 320 pixels, met één passende canonical, unieke titels en beschrijvingen en geldige interne links en ankers. De 45 gecontroleerde officiële bron-URL’s gaven na eventuele redirects HTTP 200.
 - Alle zeven fiscale regressietests slaagden. Ze bestrijken onder meer beide belastingjaren, de vier meewerkaftrekgrenzen, tariefbeperking, Zvw naast loon, het minimale uurtarief en het plannercontrolebedrag.
 - In Chromium slaagden de controles op de drie gewijzigde calculators voor de jaarvergelijking in beide modi, de jaarkeuze van het uurtarief en de wettelijke startersaftrek bij loondienst en zzp. De reeds geteste 2026- en btw-pagina’s en de downloadbestanden zijn op bestandsniveau vergeleken met productie. De PDF is bevestigd als hetzelfde leesbare bestand van twee A4-pagina’s. `git diff --check` slaagde.
+
+### Eindcontrole en vrijgave op 21 december 2026
+
+De officiële kernpassages voor de bedragen, de ingangsdata en de voorlopige heffingskortingen zijn opnieuw naast commit `323c469` gelegd. De controle van de jaartabellen, wettelijke startersaftrek en aftrekvergelijking slaagde. De fiscale en juridische update is vrijgegeven voor GitHub Pages vanaf `main`.
+
+### Verplichte taak vóór verkoop premium planners
+
+- [ ] **Verkoop blijft geblokkeerd totdat de volledige premium Excel-, Google Sheets- en PDF-planners zijn gecontroleerd.** Verzamel de actuele versies, controleer formules, fiscale bronnen en aannames tegen de geldende regels, en reken representatieve 2027-gevallen na met startersaftrek, meewerkaftrek, Zvw en loon naast winst. Test de interactieve PDF in een ondersteunde lezer en leg per product vast welke versie slaagt. Deze bestanden waren niet beschikbaar voor de controle van 21 december 2026.
