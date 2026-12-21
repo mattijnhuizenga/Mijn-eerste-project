@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f6f5">
   <title>ZZP-belasting 2027 vergelijken met 2026 | UurtariefRekenen.nl</title>
   <link rel="canonical" href="https://uurtariefrekenen.nl/zzp-belasting-2027.html">
-  <meta name="description" content="Vergelijk je netto raming en ondernemersaftrek in 2026 en 2027. De volledige vergelijking gebruikt voor 2027 voorlopige inkomstenbelastingtabellen.">
+  <meta name="description" content="Vergelijk je netto inkomen en de vastgestelde ondernemersaftrek in 2026 en 2027. Reken met de zelfstandigenaftrek, startersaftrek en meewerkaftrek.">
   <style>
     :root {
       color-scheme: light;
@@ -154,11 +154,11 @@
       <p class="scope">Nederland · Belastingjaar 2027</p>
       <h1>ZZP-belastingregels 2027</h1>
       <p>Wat verandert er voor jouw netto inkomen als je evenveel winst maakt?</p>
-    <p class="scope" id="voorlopige-cijfers-2027"><strong>Voorlopige fiscale berekening voor 2027.</strong> De schijven en heffingskortingen komen uit de voorlopige aanslag. Definitieve bedragen kunnen afwijken.</p></header>
+    <p class="scope" id="voorlopige-cijfers-2027"><strong>Fiscale raming voor 2027.</strong> De aftrekbedragen, bijdrage Zvw en box 1-schijven zijn vastgesteld. Voor de heffingskortingen gebruiken we de bedragen uit de voorlopige aanslag.</p></header>
 
     <section class="card comparison" aria-labelledby="comparison-title">
       <h2 id="comparison-title">De aftrekposten naast elkaar</h2>
-      <p>De zelfstandigenaftrek daalt in 2027 naar € 900. De lagere startersaftrek en meewerkaftrek staan in twee wetsvoorstellen uit het pakket Belastingplan 2027. Op 12 december 2026 staan beide stemmingen in de Eerste Kamer gepland voor 15 december.</p>
+      <p>De Eerste Kamer nam het Belastingplan 2027 en de wet met de lagere meewerkaftrek op 15 december 2026 aan. Beide zijn op 21 december gepubliceerd. Per 1 januari 2027 bedraagt de zelfstandigenaftrek €900, de startersaftrek €10 en de meewerkaftrek 0,32% tot 1%, afhankelijk van het aantal meegewerkte uren.</p>
 
       <table aria-labelledby="comparison-title">
         <thead>
@@ -166,18 +166,16 @@
         </thead>
         <tbody>
           <tr><th scope="row">Zelfstandigenaftrek</th><td>€ 1.200</td><td>€ 900</td></tr>
-          <tr><th scope="row">Startersaftrek</th><td>€ 2.123</td><td>€ 10 (voorstel)</td></tr>
+          <tr><th scope="row">Startersaftrek</th><td>€ 2.123</td><td>€ 10</td></tr>
           <tr><th scope="row">MKB-winstvrijstelling</th><td>12,7%</td><td>12,7%</td></tr>
-          <tr><th scope="row">Meewerkaftrek</th><td>1,25% tot 4% bij recht op aftrek</td><td>Circa 75% lager (voorstel)</td></tr>
-          <tr><th scope="row">Tariefgrens rechtsvermoeden</th><td>€ 38 op prijspeil januari 2026</td><td>Naar schatting € 39 per uur na indexering</td></tr>
+          <tr><th scope="row">Meewerkaftrek</th><td>1,25% tot 4% bij recht op aftrek</td><td>0,32%, 0,50%, 0,75% of 1%</td></tr>
+          <tr><th scope="row">Tariefgrens rechtsvermoeden</th><td>Wet treedt op 31 december in werking</td><td>Bedrag volgt uit ministeriële regeling en indexering</td></tr>
         </tbody>
       </table>
 
       <h3>Wat betekent die tariefgrens voor je opdracht?</h3>
       <p>Vanaf 31 december 2026 kan iemand die voor een zakelijke opdrachtgever werkt tegen ten hoogste de toepasselijke tariefgrens, zich beroepen op het rechtsvermoeden van een arbeidsovereenkomst. De opdrachtgever kan tegenbewijs leveren. Je mag ook een lager zzp-tarief afspreken. De grens bepaalt wie bij een geschil bewijs moet leveren.</p>
-      <p>Bronnen: <a href="https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027">Belastingplan 2027</a>,
-        <a href="https://apiback.eerstekamer.nl/9370000/1/j9vvkfvj6b325az/vn2qny2502uo">meewerkaftrek per urencategorie</a>, <a href="https://www.eerstekamer.nl/wetsvoorstel/37024_wet_fiscale_stimulering">status wetsvoorstel meewerkaftrek</a> en
-        <a href="https://www.officielebekendmakingen.nl/stb-2026-207.html">inwerkingtreding rechtsvermoeden</a>.</p>
+      <p>De eerste toepasselijke tariefgrens wordt vastgesteld bij ministeriële regeling. Bij de controle op 21 december 2026 was dat bedrag nog niet bevestigd. <a href="https://zoek.officielebekendmakingen.nl/stb-2026-158.html">Wet rechtsvermoeden, artikel III</a> · <a href="https://zoek.officielebekendmakingen.nl/stb-2026-207.html">Inwerkingtredingsbesluit</a></p>
     </section>
 
     <div class="calculator">
@@ -207,12 +205,6 @@
           <label class="field tax-choice">Vergelijking
             <select id="mode"><option value="deductions">Alleen het effect van de aftrekposten</option><option value="years">Volledige jaarraming 2026 en 2027</option></select>
           </label>
-          <label class="field tax-choice" id="scenario-field">Ondernemersaftrek 2027
-            <select id="scenario">
-              <option value="baseline">Zonder voorgestelde verlagingen</option>
-              <option value="proposal">Met voorgestelde verlaging starters- en meewerkaftrek</option>
-            </select>
-          </label>
           <p class="error" id="error" role="status" hidden>Vul een jaarwinst tot € 1 biljoen en 0,01 tot 8.760 declarabele uren in.</p>
         </form>
       </section>
@@ -231,9 +223,9 @@
       </section>
     </div>
 
-    <p class="method">Bij ‘Alleen het effect van de aftrekposten’ rekenen we met dezelfde schijven, kortingen en Zvw van 2026. Bij ‘Volledige jaarraming’ gebruiken we voor 2027 de voorlopige IB-tabellen en de vastgestelde Zvw. Een negatief verschil betekent lagere lasten. Kies apart of je de voorgestelde starters- en meewerkaftrek meeneemt. De tariefverhoging houdt rekening met belasting over je extra omzet bij gelijkblijvende kosten en uren en is naar boven afgerond op centen.</p>
+    <p class="method">Bij ‘Alleen het effect van de aftrekposten’ rekenen we met dezelfde schijven, kortingen en Zvw van 2026. Bij ‘Volledige jaarraming’ gebruiken we voor 2027 de vastgestelde schijven, aftrek en Zvw en de heffingskortingen uit de voorlopige aanslag. Een negatief verschil betekent lagere lasten. De tariefverhoging houdt rekening met belasting over je extra omzet bij gelijkblijvende kosten en uren en is naar boven afgerond op centen.</p>
     <details class="fiscal-sources">
-      <summary>Bronnen en uitgangspunten · gecontroleerd op 30 november 2026</summary>
+      <summary>Bronnen en uitgangspunten · gecontroleerd op 21 december 2026</summary>
       <p>Raming voor een Nederlandse IB-ondernemer onder de AOW-leeftijd, met uitsluitend gewone ondernemingswinst. De algemene heffingskorting volgt het verzamelinkomen, de arbeidskorting de winst vóór aftrek. Alleen de beschikbare IB/premie kan met kortingen worden verrekend. De eigen Zvw-bijdrage wordt afzonderlijk berekend. Ander inkomen, box 2 en 3, oude verliezen en persoonlijke aftrekposten vallen buiten deze raming.</p>
       <p>Het urencriterium omvat alle aantoonbare ondernemersuren. Bij ten minste 1.225 uur geldt doorgaans ook dat meer tijd aan de onderneming is besteed dan aan ander werk. Die tweede eis vervalt als je in één van de vijf voorgaande jaren geen ondernemer was. Met de schakelaar bevestig je zelf of je voldoet.</p>
       <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen">Heffingskortingen 2026</a> ·
@@ -248,8 +240,9 @@
       <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">Voorlopige aanslag 2027</a> ·
         <a href="https://zoek.officielebekendmakingen.nl/stb-2022-532.html">Vastgestelde zelfstandigenaftrek</a> ·
         <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-39593.html">Vastgestelde Zvw 2027</a> ·
-        <a href="https://zoek.officielebekendmakingen.nl/kst-1280688.pdf">Wetsvoorstel startersaftrek</a> ·
-        <a href="https://apiback.eerstekamer.nl/9370000/1/j9vvkfvj6b325az/vn2qny2502uo">Wetsvoorstel meewerkaftrek</a></p>
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-484.html">Belastingplan 2027 en startersaftrek</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-486.html">Wet met de lagere meewerkaftrek</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-491.html">Inwerkingtreding op 1 januari 2027</a></p>
     </details>
     <noscript><p>Zet JavaScript aan om het verschil te berekenen.</p></noscript>
     <a class="action cta" href="./">Bereken nu jouw volledige netto inkomen op de Uurtarief Calculator</a>
@@ -338,7 +331,7 @@
 
       const starter = byId("starter").checked;
       const result = TaxEngine.compare(profit, hours, { eligible, starter,
-        partnerHours: Number(byId("partner").value), proposal: byId("scenario").value === "proposal"
+        partnerHours: Number(byId("partner").value)
       }, byId("mode").value === "years");
       byId("difference").textContent = money.format(result.difference);
       byId("increase").textContent = money.format(result.increase);

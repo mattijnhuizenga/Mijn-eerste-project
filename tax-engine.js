@@ -42,18 +42,15 @@ const TaxEngine = ((parameters) => {
   }
 
   // deductionYear mag afwijken voor een vergelijking uitsluitend van de ondernemersaftrek.
-  function annual(profit, { year = 2026, deductionYear = year, proposal = false,
+  function annual(profit, { year = 2026, deductionYear = year,
     eligible = true, starter = false, partnerHours = 0, partnerPay = 0, salary = 0, zvwWages = salary, withholding = 0, entrepreneur = true } = {}) {
     number(profit, "Jaarwinst");
     checkFlag(eligible, "Urencriterium");
     checkFlag(starter, "Startersaftrek");
-    checkFlag(proposal, "Wetsvoorstel");
     number(partnerHours, "Meegewerkte uren", 0);
     number(partnerPay, "Arbeidsbeloning partner", 0);
     const rules = rulesFor(year);
-    const businessYear = rulesFor(deductionYear);
-    const business = proposal && businessYear.proposal
-      ? { ...businessYear.deductions, ...businessYear.proposal } : businessYear.deductions;
+    const business = rulesFor(deductionYear).deductions;
     number(salary, "Fiscaal loon", 0);
     number(zvwWages, "Loon Zvw", 0);
     number(withholding, "Loonheffing", 0);
@@ -149,7 +146,7 @@ const TaxEngine = ((parameters) => {
 
   function compare(profit, hours, options = {}, fullYear = false) {
     checkFlag(fullYear, "Volledige jaarraming");
-    const before = annual(profit, { ...options, year: 2026, deductionYear: 2026, proposal: false });
+    const before = annual(profit, { ...options, year: 2026, deductionYear: 2026 });
     const next = { ...options, year: fullYear ? 2027 : 2026, deductionYear: 2027 };
     const after = annual(profit, next);
     const difference = after.totalLevies - before.totalLevies;
