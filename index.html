@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f5">
-  <title>Netto inkomen als zzp’er berekenen (2026) | UurtariefRekenen.nl</title>
+  <title>Netto inkomen zzp berekenen (2027 en 2026) | UurtariefRekenen.nl</title>
   <link rel="canonical" href="https://uurtariefrekenen.nl/">
-  <meta name="description" content="Bereken wat je als zzp’er netto per maand en per jaar overhoudt in 2026. Vul je uurtarief, declarabele uren en kosten in en bekijk je belastingen.">
+  <meta name="description" content="Bereken je netto inkomen als zzp’er in 2027 of 2026. Vul je uurtarief, declarabele uren en kosten in en bekijk je belasting en Zvw-bijdrage.">
 
   <script type="application/ld+json">
     {
@@ -16,7 +16,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Wat is het urencriterium voor zzp’ers in 2026?",
+          "name": "Wat is het urencriterium voor zzp’ers in 2026 en 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Voor het urencriterium besteed je minimaal 1.225 uur per kalenderjaar aan je onderneming. Ook uren voor administratie en acquisitie kunnen meetellen. In veel gevallen moet je daarnaast meer tijd besteden aan je onderneming dan aan ander werk. Voor starters geldt een uitzondering op die aanvullende eis."
@@ -223,6 +223,14 @@
     .topbar a { padding: 10px 14px; color: var(--green); font-weight: 650; text-decoration: none; border-radius: 9px; }
     .topbar a:hover, .topbar a[aria-current="page"] { background: #eaf0ed; }
     .topbar a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .year-choice { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+    .year-choice legend { margin-bottom: 8px; padding: 0; font-size: .875rem; font-weight: 650; }
+    .year-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .year-options label { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 46px; border: 1px solid #aebfb7; border-radius: 9px; background: #fbfcfb; font-weight: 650; cursor: pointer; }
+    .year-options label:has(input:checked) { background: #eaf0ed; border-color: var(--green); color: var(--green); }
+    .year-options input { accent-color: var(--green); margin: 0; flex: 0 0 auto; }
+    .year-options label:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+    .year-method { margin: 8px 0 0; }
     .tax-choice { margin-block: 12px; }
     .tax-choice[hidden] { display: none; }
     .tax-choice select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #aebfb7; border-radius: 9px; font: inherit; background: #fbfcfb; color: var(--ink); }
@@ -241,7 +249,7 @@
 
   <main class="page">
     <header>
-      <p class="scope">Nederland · Belastingjaar 2026</p>
+      <p class="scope">Nederland · Belastingjaar 2027 en 2026</p>
       <h1>Netto inkomen als zzp’er berekenen</h1>
       <p>Vul je uurtarief exclusief btw, declarabele uren en zakelijke kosten in. Je ziet direct wat je per maand en per jaar overhoudt na inkomstenbelasting, premies en de eigen Zvw-bijdrage.</p>
     </header>
@@ -250,6 +258,14 @@
       <section class="card" aria-labelledby="inputs-heading">
         <h2 id="inputs-heading">Jouw gegevens</h2>
         <form id="calculator">
+          <fieldset class="year-choice" aria-describedby="year-method">
+            <legend>Belastingjaar</legend>
+            <div class="year-options">
+              <label><input type="radio" name="year" value="2027" checked> 2027</label>
+              <label><input type="radio" name="year" value="2026"> 2026</label>
+            </div>
+            <p class="method year-method" id="year-method">Raming 2027: vastgestelde tarieven, aftrek en Zvw; heffingskortingen volgens de voorlopige aanslag.</p>
+          </fieldset>
           <div class="fields">
             <label class="field" for="rate">
               <span>Gewenst uurtarief <small>(excl. btw)</small></span>
@@ -302,7 +318,7 @@
       </section>
 
       <section class="card result" aria-labelledby="result-heading">
-        <h2 id="result-heading" tabindex="-1">Jouw netto inkomen</h2>
+        <h2 id="result-heading" tabindex="-1">Jouw netto inkomen (2027)</h2>
         <dl class="monthly" aria-live="polite">
           <dt>Netto per maand</dt>
           <dd id="net-month">—</dd>
@@ -338,8 +354,9 @@
     </div>
     <p class="disclaimer">Indicatieve berekening voor zzp’ers onder de AOW-leeftijd. Je netto inkomen is je winst na inkomstenbelasting, premie volksverzekeringen en eigen Zvw-bijdrage.</p>
     <details class="fiscal-sources">
-      <summary>Bronnen en uitgangspunten · gecontroleerd op 30 november 2026</summary>
+      <summary>Bronnen en uitgangspunten · gecontroleerd op 23 december 2026</summary>
       <p>Raming voor een Nederlandse IB-ondernemer onder de AOW-leeftijd, met uitsluitend gewone ondernemingswinst. De algemene heffingskorting volgt het verzamelinkomen, de arbeidskorting de winst vóór aftrek. Alleen de beschikbare IB/premie kan met kortingen worden verrekend. De eigen Zvw-bijdrage wordt afzonderlijk berekend. Ander inkomen, box 2 en 3, oude verliezen en persoonlijke aftrekposten vallen buiten deze raming.</p>
+      <p>Voor 2027 zijn de box 1-schijven, de ondernemersaftrek en de Zvw-bijdrage vastgesteld. De heffingskortingen volgen de voorlopige aanslag; definitieve bedragen kunnen afwijken.</p>
       <p>Het urencriterium omvat alle aantoonbare ondernemersuren. Bij ten minste 1.225 uur geldt doorgaans ook dat meer tijd aan de onderneming is besteed dan aan ander werk. Die tweede eis vervalt als je in één van de vijf voorgaande jaren geen ondernemer was. Met de schakelaar bevestig je zelf of je voldoet.</p>
       <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen">Heffingskortingen 2026</a> ·
         <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1">Box 1 en schijven 2026</a> ·
@@ -350,6 +367,11 @@
         <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026">MKB-winstvrijstelling</a> ·
         <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen">Tariefbeperking</a> ·
         <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/">Btw-tarieven en vrijstelling</a></p>
+      <p><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen">Voorlopige aanslag 2027</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-39593.html">Zvw 2027</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-484.html">Belastingplan 2027 en startersaftrek</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-486.html">Wet met de lagere meewerkaftrek</a> ·
+        <a href="https://zoek.officielebekendmakingen.nl/stb-2026-491.html">Inwerkingtreding op 1 januari 2027</a></p>
     </details>
     <noscript><p>Zet JavaScript aan om je netto inkomen te berekenen en de branchekeuzehulp te gebruiken.</p></noscript>
 
@@ -431,7 +453,7 @@
 
     <div class="card guide">
       <section aria-labelledby="rate-guide-heading">
-        <h2 id="rate-guide-heading">Hoe bereken je een goed ZZP uurtarief in 2026?</h2>
+        <h2 id="rate-guide-heading">Hoe bereken je een goed zzp-uurtarief in 2027 en 2026?</h2>
 
         <h3>Schat je declarabele uren per jaar</h3>
         <p>Haal vakantiedagen, feestdagen en andere vrije dagen eerst van je beschikbare werkdagen af. Trek vervolgens tijd af voor administratie, acquisitie en scholing. Met 32 declarabele uren per week en 46 werkweken kun je bijvoorbeeld 1.472 uur per jaar factureren.</p>
@@ -442,21 +464,20 @@
       </section>
 
       <section aria-labelledby="tax-guide-heading">
-        <h2 id="tax-guide-heading">Belangrijkste ZZP-belastingregels in 2026</h2>
+        <h2 id="tax-guide-heading">Belangrijkste zzp-belastingregels in 2027 en 2026</h2>
 
         <h3>Zelfstandigenaftrek, startersaftrek en MKB-winstvrijstelling</h3>
         <ul>
-          <li><strong>Zelfstandigenaftrek</strong> bedraagt € 1.200 als je aan de voorwaarden voldoet, waaronder het urencriterium. De aftrek is in beginsel begrensd tot je winst. Bij recht op startersaftrek geldt die winstgrens niet.</li>
-          <li><strong>Startersaftrek</strong> verhoogt de zelfstandigenaftrek met € 2.123 als je aan de voorwaarden voldoet.</li>
-          <li><strong>MKB-winstvrijstelling</strong> bedraagt 12,7% van je winst na ondernemersaftrek. Het aftrekvoordeel van de ondernemersaftrek en de MKB-winstvrijstelling is begrensd tot 37,56%.</li>
+          <li><strong>Zelfstandigenaftrek:</strong> € 900 (2027) of € 1.200 (2026) als je aan de voorwaarden voldoet, waaronder het urencriterium. De aftrek is in beginsel begrensd tot je winst. Bij recht op startersaftrek geldt die winstgrens niet.</li>
+          <li><strong>Startersaftrek:</strong> verhoogt de zelfstandigenaftrek met € 10 (2027) of € 2.123 (2026) als je aan de voorwaarden voldoet.</li>
+          <li><strong>Meewerkaftrek:</strong> bij recht op aftrek 0,32% tot 1% in 2027 en 1,25% tot 4% in 2026, afhankelijk van het aantal meegewerkte uren.</li>
+          <li><strong>MKB-winstvrijstelling:</strong> 12,7% van je winst na ondernemersaftrek in beide jaren. Het aftrekvoordeel is begrensd tot het tarief van de tweede schijf (38,02% in 2027; 37,56% in 2026).</li>
         </ul>
 
         <h3>Inkomstenbelasting in box 1 onder de AOW-leeftijd</h3>
-        <ul>
-          <li><strong>35,75%</strong> over belastbaar inkomen tot en met € 38.883.</li>
-          <li><strong>37,56%</strong> over het deel boven € 38.883 tot en met € 78.426.</li>
-          <li><strong>49,50%</strong> over het deel boven € 78.426.</li>
-        </ul>
+        <p><strong>2027:</strong> 35,84% tot en met € 39.337; 38,02% over het deel tot en met € 80.819; daarboven 49,50%.</p>
+        <p><strong>2026:</strong> 35,75% tot en met € 38.883; 37,56% over het deel tot en met € 78.426; daarboven 49,50%.</p>
+        <p>De eigen Zvw-bijdrage is 5,02% in 2027 (maximumgrondslag € 82.543) en 4,85% in 2026 (maximumgrondslag € 79.409). De calculator verwerkt ook de algemene heffingskorting en arbeidskorting. <a href="zzp-belasting-2027.html">Bekijk het verschil tussen 2026 en 2027</a>.</p>
       </section>
     </div>
 
@@ -464,7 +485,7 @@
       <h2 id="faq-heading">Veelgestelde vragen (FAQ)</h2>
 
       <details>
-        <summary>Wat is het urencriterium voor zzp’ers in 2026?</summary>
+        <summary>Wat is het urencriterium voor zzp’ers in 2026 en 2027?</summary>
         <p>Voor het urencriterium besteed je minimaal 1.225 uur per kalenderjaar aan je onderneming. Ook uren voor administratie en acquisitie kunnen meetellen. In veel gevallen moet je daarnaast meer tijd besteden aan je onderneming dan aan ander werk. Voor starters geldt een uitzondering op die aanvullende eis.</p>
       </details>
 
@@ -555,12 +576,17 @@
     function updateResults() {
       starter.disabled = !eligible.checked;
 
+      const year = Number(form.querySelector('input[name="year"]:checked').value);
+      byId("result-heading").textContent = "Jouw netto inkomen (" + year + ")";
+      byId("year-method").textContent = year === 2027
+        ? "Raming 2027: vastgestelde tarieven, aftrek en Zvw; heffingskortingen volgens de voorlopige aanslag."
+        : "Raming 2026: berekend met de fiscale regels voor 2026.";
       const [rate, hours, weeks, costs] = numberInputs.map((input) => input.valueAsNumber);
       byId("partner").disabled = !eligible.checked;
       const valid = numberInputs.every((input) => input.validity.valid) && Number.isFinite(rate * (hours * weeks)) && Number.isFinite(rate * 2);
       let results;
       if (valid) {
-        results = TaxEngine.fromRate(rate, hours * weeks, costs, { eligible: eligible.checked,
+        results = TaxEngine.fromRate(rate, hours * weeks, costs, { year, eligible: eligible.checked,
           starter: starter.checked, partnerHours: Number(byId("partner").value) });
         results.inclusive = TaxEngine.vat(rate, byId("vat").value).inclusive;
       }
